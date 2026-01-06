@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#2563EB</color>
+    <color name="primary_dark">#1E40AF</color>
+    <color name="primary_light">#3B82F6</color>
+    <color name="accent">#22C55E</color>
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
+
+    <color name="background_primary">#000000</color>
+    <color name="surface_primary">#18181B</color>
+
+    <color name="border_default">#27272A</color>
+    <color name="borders">#27272A</color> <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#A1A1AA</color>
+
+    <color name="error">#DC2626</color>
+    <color name="success">#16A34A</color>
+
+    <color name="app_blue_light">#3B82F6</color>
+
+    <color name="background_gradient_start">#000000</color>
+    <color name="background_gradient_end">#18181B</color>
+    <color name="gradient_primary_start">#2563EB</color>
+    <color name="gradient_primary_end">#1E40AF</color>
+
+    <color name="colorPrimary">#2563EB</color>
+    <color name="colorPrimaryVariant">#1E40AF</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+
+    <color name="colorPrimaryContainer">#1E3A8A</color> <color name="colorOnPrimaryContainer">#FFFFFF</color> <color name="colorSecondary">#27272A</color>
+    <color name="colorSecondaryVariant">#27272A</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+    <color name="colorSecondaryContainer">#27272A</color>
+    <color name="colorOnSecondaryContainer">#FFFFFF</color>
+
+    <color name="colorBackground">#000000</color>
+    <color name="colorOnBackground">#FFFFFF</color>
+
+    <color name="colorSurface">#18181B</color>
+    <color name="colorOnSurface">#FFFFFF</color>
+    <color name="colorSurfaceVariant">#27272A</color>
+    <color name="colorOnSurfaceVariant">#A1A1AA</color>
+    <color name="colorOutline">#52525B</color>
+
+    <color name="colorError">#DC2626</color>
+    <color name="colorOnError">#FFFFFF</color>
+
+    <color name="textColorPrimary">#FFFFFF</color>
+    <color name="textColorSecondary">#A1A1AA</color>
+    <color name="textColorTertiary">#71717A</color>
+    <color name="textColorHint">#52525B</color>
+</resources>
