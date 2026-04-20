@@ -11,27 +11,22 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface BankAccountDao {
-    @Query("SELECT * FROM bank_accounts WHERE userId = :userId")
-    fun getAccountsForUser(userId: String): Flow<List<BankAccount>>
+    @Query("SELECT * FROM bank_accounts ORDER BY addedDate DESC")
+    fun getAll(): Flow<List<BankAccount>>
 
-    @Query("SELECT * FROM bank_accounts")
-    fun getAllBankAccounts(): Flow<List<BankAccount>>
+    @Query("SELECT * FROM bank_accounts WHERE accountId = :accountId LIMIT 1")
+    fun getById(accountId: Long): Flow<BankAccount?>
 
-    @Query("SELECT * FROM bank_accounts WHERE id = :accountId")
-    fun getAccountById(accountId: Long): BankAccount?
-
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertAccount(account: BankAccount): Long
+    @Query("SELECT * FROM bank_accounts WHERE bankName LIKE '%' || :bankName || '%' ORDER BY addedDate DESC")
+    fun getByBankName(bankName: String): Flow<List<BankAccount>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertBankAccount(account: BankAccount): Long
+    suspend fun insert(account: BankAccount): Long
 
     @Update
-    fun updateAccount(account: BankAccount)
+    suspend fun update(account: BankAccount)
 
     @Delete
-    fun deleteAccount(account: BankAccount)
-
-    @Delete
-    fun deleteBankAccount(account: BankAccount)
+    suspend fun delete(account: BankAccount)
 }
+

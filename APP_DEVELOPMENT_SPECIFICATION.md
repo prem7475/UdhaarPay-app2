@@ -3,6 +3,21 @@
 
 ---
 
+## Repository Implementation Notes (as of 2026-03-24)
+
+- UI is Jetpack Compose + Material 3 with a premium, mock-first experience and bottom navigation (Home / Payments / Tickets / Invest / Account).
+- Data is fully local using Room (prototype mode: destructive migrations enabled), seeded with realistic mock data on first run.
+- User-entered mock inputs persist locally for: bank accounts, credit cards, UPI payments, debts, expenses, tickets, investments, insurance, savings goals, and wallets.
+
+### Key Entry Points
+
+- `app/src/main/java/com/udhaarpay/app/MainActivity.kt`
+- `app/src/main/java/com/udhaarpay/app/ui/UdhaarPayApp.kt` (navigation host)
+- `app/src/main/java/com/udhaarpay/app/data/local/AppDatabase.kt` + `app/src/main/java/com/udhaarpay/app/di/DatabaseModule.kt`
+- `app/src/main/java/com/udhaarpay/app/ui/navigation/UdhaarRoutes.kt` (routes + bottom nav)
+
+---
+
 ## PART 1: PROJECT ARCHITECTURE & SETUP
 
 ### 1.1 App Structure Overview
@@ -35,6 +50,8 @@ Entities to Create:
 - Investment (broker_name, amount, type[sip/mutual/demat], date)
 - Ticket (ticket_type[movie/flight/train/bus], booking_id, amount, date)
 - Insurance (policy_id, type, premium, expiry)
+- SavingsGoal (name, targetAmount, savedAmount, autoSaveEnabled)
+- WalletAccount (name, balance, isDefault)
 ```
 
 ### 1.3 Website Color Scheme (Get from your website)
@@ -65,7 +82,7 @@ Create a modern home dashboard showing:
 **Implementation Details:**
 ```
 Screen: HomeScreen.kt
-Location: app/src/main/java/com/example/udhaarpay/ui/screens/home/
+Location: app/src/main/java/com/udhaarpay/app/ui/screens/home/
 
 Content:
 - Header: User name + profile pic + wallet balance
@@ -116,7 +133,7 @@ Create wallet balance display with:
 **Implementation Details:**
 ```
 Screen: WalletScreen.kt
-Location: app/src/main/java/com/example/udhaarpay/ui/screens/wallet/
+Location: app/src/main/java/com/udhaarpay/app/ui/screens/wallet/
 
 Content:
 - Large balance display: ₹10,000 (mock)
@@ -141,7 +158,7 @@ Store as mock transaction in database.
 **Implementation Details:**
 ```
 Screen: SendMoneyScreen.kt + RequestMoneyScreen.kt
-Location: app/src/main/java/com/example/udhaarpay/ui/screens/payments/
+Location: app/src/main/java/com/udhaarpay/app/ui/screens/payments/
 
 TAB 1 - Send Money:
 - Recipient input (mock contact list)
@@ -179,7 +196,7 @@ Create NFC payment screen with:
 **Implementation Details:**
 ```
 Screen: NFCPaymentScreen.kt
-Location: app/src/main/java/com/example/udhaarpay/ui/screens/payments/nfc/
+Location: app/src/main/java/com/udhaarpay/app/ui/screens/payments/nfc/
 
 Features:
 - CardStackView: Animated card stack
@@ -233,7 +250,7 @@ Create movie booking screen showing:
 **Implementation Details:**
 ```
 Screen: MovieBookingScreen.kt
-Location: app/src/main/java/com/example/udhaarpay/ui/screens/tickets/movies/
+Location: app/src/main/java/com/udhaarpay/app/ui/screens/tickets/movies/
 
 Flow:
 1. Movie List
@@ -295,7 +312,7 @@ Each with mock in-app browser experience.
 **Implementation Details:**
 ```
 Screen: TicketBookingScreen.kt (with 3 tabs)
-Location: app/src/main/java/com/example/udhaarpay/ui/screens/tickets/
+Location: app/src/main/java/com/udhaarpay/app/ui/screens/tickets/
 
 TAB 1 - Flights (Mock Skyscanner):
 - From/To airports
@@ -345,7 +362,7 @@ Create investment screen showing:
 **Implementation Details:**
 ```
 Screen: InvestmentScreen.kt
-Location: app/src/main/java/com/example/udhaarpay/ui/screens/investments/
+Location: app/src/main/java/com/udhaarpay/app/ui/screens/investments/
 
 Brokers Available:
 - Zerodha
@@ -417,7 +434,7 @@ Create demat account opening screen:
 **Implementation Details:**
 ```
 Screen: DematScreen.kt + BondsScreen.kt
-Location: app/src/main/java/com/example/udhaarpay/ui/screens/investments/
+Location: app/src/main/java/com/udhaarpay/app/ui/screens/investments/
 
 Demat Account:
 1. Broker Selection
@@ -474,7 +491,7 @@ Create insurance screen to:
 **Implementation Details:**
 ```
 Screen: InsuranceScreen.kt
-Location: app/src/main/java/com/example/udhaarpay/ui/screens/insurance/
+Location: app/src/main/java/com/udhaarpay/app/ui/screens/insurance/
 
 Insurance Types:
 1. Life Insurance
@@ -545,7 +562,7 @@ Create credit card screen to:
 **Implementation Details:**
 ```
 Screen: CreditCardScreen.kt
-Location: app/src/main/java/com/example/udhaarpay/ui/screens/cards/
+Location: app/src/main/java/com/udhaarpay/app/ui/screens/cards/
 
 Card Options (Mock):
 - HDFC RuPay Card (₹2500 annual fee)
@@ -614,7 +631,7 @@ Create bank account management screen:
 **Implementation Details:**
 ```
 Screen: BankAccountScreen.kt
-Location: app/src/main/java/com/example/udhaarpay/ui/screens/accounts/
+Location: app/src/main/java/com/udhaarpay/app/ui/screens/accounts/
 
 Banks Available (Mock):
 - HDFC Bank
@@ -688,7 +705,7 @@ Create mock cash wallet:
 **Implementation Details:**
 ```
 Screen: CashWalletScreen.kt
-Location: app/src/main/java/com/example/udhaarpay/ui/screens/accounts/
+Location: app/src/main/java/com/udhaarpay/app/ui/screens/accounts/
 
 Features:
 1. Wallet Balance
@@ -734,7 +751,7 @@ Create mobile recharge screen:
 **Implementation Details:**
 ```
 Screen: MobileRechargeScreen.kt
-Location: app/src/main/java/com/example/udhaarpay/ui/screens/billpayments/recharge/
+Location: app/src/main/java/com/udhaarpay/app/ui/screens/billpayments/recharge/
 
 Features:
 1. Mobile Number Entry
@@ -791,7 +808,7 @@ Create bill payment screen for:
 **Implementation Details:**
 ```
 Screen: BillPaymentScreen.kt
-Location: app/src/main/java/com/example/udhaarpay/ui/screens/billpayments/
+Location: app/src/main/java/com/udhaarpay/app/ui/screens/billpayments/
 
 Bill Types:
 1. Electricity
@@ -840,7 +857,7 @@ Create comprehensive debt tracking:
 **Implementation Details:**
 ```
 Screen: DebtScreen.kt
-Location: app/src/main/java/com/example/udhaarpay/ui/screens/debt/
+Location: app/src/main/java/com/udhaarpay/app/ui/screens/debt/
 
 Two Sections:
 1. Money I Gave (Debtors)
@@ -914,7 +931,7 @@ Create expense tracking:
 **Implementation Details:**
 ```
 Screen: ExpenseScreen.kt
-Location: app/src/main/java/com/example/udhaarpay/ui/screens/debt/
+Location: app/src/main/java/com/udhaarpay/app/ui/screens/debt/
 
 Expense Categories:
 - Transportation (Auto, Bus, Train, Taxi)
@@ -999,7 +1016,7 @@ Create profile management screen:
 **Implementation Details:**
 ```
 Screen: ProfileScreen.kt
-Location: app/src/main/java/com/example/udhaarpay/ui/screens/profile/
+Location: app/src/main/java/com/udhaarpay/app/ui/screens/profile/
 
 Sections:
 1. Profile Picture

@@ -3,6 +3,15 @@
 
 ---
 
+## Notes For This Repository (as of 2026-03-24)
+
+- Package namespace: `com.udhaarpay.app`
+- Current codebase uses: Jetpack Compose (Material 3) + Hilt + Room (local-only, mock-first).
+- For this phase: **no real banking APIs, no real OTP, no payment gateways** — everything is stored locally and driven by user-entered mock data.
+- Some prompt “Save in:” paths are suggestions; prefer the existing structure under `app/src/main/java/com/udhaarpay/app/ui/` and `app/src/main/java/com/udhaarpay/app/data/`.
+
+---
+
 ## PROMPT SET 1: DATABASE & BASIC SETUP
 
 ### PROMPT 1.1: Create Room Database Entities
@@ -35,7 +44,7 @@ Each entity should:
 - Include all fields as parameters
 - Have appropriate data types (String, Double, Boolean, Long for dates)
 
-Save all entities in: app/src/main/java/com/example/udhaarpay/data/local/entities/
+Save all entities in: app/src/main/java/com/udhaarpay/app/data/local/entities/
 Create separate .kt files for each entity.
 
 Make sure entity names match exactly as listed above.
@@ -64,7 +73,7 @@ Each DAO should:
 - Proper @Query annotations with SQL
 - @Insert, @Update, @Delete annotations where applicable
 
-Save all DAOs in: app/src/main/java/com/example/udhaarpay/data/local/dao/
+Save all DAOs in: app/src/main/java/com/udhaarpay/app/data/local/dao/
 Create separate .kt files for each DAO.
 
 Provide complete, ready-to-use Kotlin code.
@@ -89,7 +98,7 @@ The database should be created with:
 - Fallback to destructive migration for testing
 - PrePopulate with Hilt injection ready
 
-Save in: app/src/main/java/com/example/udhaarpay/data/local/AppDatabase.kt
+Save in: app/src/main/java/com/udhaarpay/app/data/local/AppDatabase.kt
 
 Provide complete, production-ready Kotlin code.
 ```
@@ -157,7 +166,7 @@ fun HomeScreen(
     viewModel: HomeViewModel = hiltViewModel()
 )
 
-Save in: app/src/main/java/com/example/udhaarpay/ui/screens/home/HomeScreen.kt
+Save in: app/src/main/java/com/udhaarpay/app/ui/screens/home/HomeScreen.kt
 Provide complete Compose code.
 ```
 
@@ -193,7 +202,7 @@ Create HomeViewModel for HomeScreen with:
    - Inject any repository if available
    - Provide empty constructor
 
-Save in: app/src/main/java/com/example/udhaarpay/ui/viewmodel/HomeViewModel.kt
+Save in: app/src/main/java/com/udhaarpay/app/ui/viewmodel/HomeViewModel.kt
 Provide complete Kotlin code with proper ViewModel structure.
 ```
 
@@ -252,7 +261,7 @@ fun BankAccountScreen(
     viewModel: BankAccountViewModel = hiltViewModel()
 )
 
-Save in: app/src/main/java/com/example/udhaarpay/ui/screens/accounts/BankAccountScreen.kt
+Save in: app/src/main/java/com/udhaarpay/app/ui/screens/accounts/BankAccountScreen.kt
 Provide complete, production-ready code.
 ```
 
@@ -293,7 +302,7 @@ Create BankAccountViewModel with:
 
 Use Hilt, ViewModel, StateFlow pattern properly.
 
-Save in: app/src/main/java/com/example/udhaarpay/ui/viewmodel/BankAccountViewModel.kt
+Save in: app/src/main/java/com/udhaarpay/app/ui/viewmodel/BankAccountViewModel.kt
 Provide complete code with proper error handling.
 ```
 
@@ -344,7 +353,7 @@ fun PaymentScreen(
     viewModel: PaymentViewModel = hiltViewModel()
 )
 
-Save in: app/src/main/java/com/example/udhaarpay/ui/screens/payments/PaymentScreen.kt
+Save in: app/src/main/java/com/udhaarpay/app/ui/screens/payments/PaymentScreen.kt
 Provide complete Compose code.
 ```
 
@@ -387,7 +396,7 @@ Create PaymentViewModel with:
    - Clear form fields
    - Add to recent recipients
 
-Save in: app/src/main/java/com/example/udhaarpay/ui/viewmodel/PaymentViewModel.kt
+Save in: app/src/main/java/com/udhaarpay/app/ui/viewmodel/PaymentViewModel.kt
 Provide complete, production-ready code.
 ```
 
@@ -449,7 +458,7 @@ fun NFCPaymentScreen(
     viewModel: NFCPaymentViewModel = hiltViewModel()
 )
 
-Save in: app/src/main/java/com/example/udhaarpay/ui/screens/payments/nfc/NFCPaymentScreen.kt
+Save in: app/src/main/java/com/udhaarpay/app/ui/screens/payments/nfc/NFCPaymentScreen.kt
 Provide complete code with animation logic.
 ```
 
@@ -493,7 +502,7 @@ Create NFCPaymentViewModel with:
    - Use current date/time for transactions
    - Mock transaction IDs: "TXN" + timestamp
 
-Save in: app/src/main/java/com/example/udhaarpay/ui/viewmodel/NFCPaymentViewModel.kt
+Save in: app/src/main/java/com/udhaarpay/app/ui/viewmodel/NFCPaymentViewModel.kt
 Provide complete, ready-to-use code.
 ```
 
@@ -552,7 +561,7 @@ Create MovieBookingScreen composable with:
 
 Use Compose Material 3, proper state management.
 
-Save in: app/src/main/java/com/example/udhaarpay/ui/screens/tickets/MovieBookingScreen.kt
+Save in: app/src/main/java/com/udhaarpay/app/ui/screens/tickets/MovieBookingScreen.kt
 Provide complete code.
 ```
 
@@ -617,7 +626,7 @@ After booking:
 
 Use Compose Tabs, proper state management.
 
-Save in: app/src/main/java/com/example/udhaarpay/ui/screens/tickets/TicketBookingScreen.kt
+Save in: app/src/main/java/com/udhaarpay/app/ui/screens/tickets/TicketBookingScreen.kt
 Provide complete, production-ready code.
 ```
 
@@ -686,7 +695,7 @@ Create InvestmentScreen composable for SIP & Mutual Funds with:
 
 Use Compose Material 3, Form handling, Proper state.
 
-Save in: app/src/main/java/com/example/udhaarpay/ui/screens/investments/InvestmentScreen.kt
+Save in: app/src/main/java/com/udhaarpay/app/ui/screens/investments/InvestmentScreen.kt
 Provide complete code.
 ```
 
@@ -739,7 +748,7 @@ Create DematScreen composable with:
 
 Use Compose Material 3, Proper state management.
 
-Save in: app/src/main/java/com/example/udhaarpay/ui/screens/investments/DematScreen.kt
+Save in: app/src/main/java/com/udhaarpay/app/ui/screens/investments/DematScreen.kt
 Provide complete code.
 ```
 
@@ -815,7 +824,7 @@ Create MobileRechargeScreen composable with:
 
 Use Compose Material 3, proper state handling.
 
-Save in: app/src/main/java/com/example/udhaarpay/ui/screens/billpayments/MobileRechargeScreen.kt
+Save in: app/src/main/java/com/udhaarpay/app/ui/screens/billpayments/MobileRechargeScreen.kt
 Provide complete code.
 ```
 
@@ -883,7 +892,7 @@ Create BillPaymentScreen composable with multiple bill types:
 
 Use Compose Material 3, Proper state management, Loading indicators.
 
-Save in: app/src/main/java/com/example/udhaarpay/ui/screens/billpayments/BillPaymentScreen.kt
+Save in: app/src/main/java/com/udhaarpay/app/ui/screens/billpayments/BillPaymentScreen.kt
 Provide complete code.
 ```
 
@@ -956,7 +965,7 @@ Database Operations:
 
 Use Compose Material 3, proper state, animations for additions/deletions.
 
-Save in: app/src/main/java/com/example/udhaarpay/ui/screens/debt/DebtScreen.kt
+Save in: app/src/main/java/com/udhaarpay/app/ui/screens/debt/DebtScreen.kt
 Provide complete code.
 ```
 
@@ -1048,7 +1057,7 @@ Database:
 
 Use Compose Material 3, Charts (if available), proper state management, animations.
 
-Save in: app/src/main/java/com/example/udhaarpay/ui/screens/debt/ExpenseScreen.kt
+Save in: app/src/main/java/com/udhaarpay/app/ui/screens/debt/ExpenseScreen.kt
 Provide complete code.
 ```
 
@@ -1134,7 +1143,7 @@ Mock Data:
 
 Use Compose Material 3, proper state management, photo picker integration.
 
-Save in: app/src/main/java/com/example/udhaarpay/ui/screens/profile/ProfileScreen.kt
+Save in: app/src/main/java/com/udhaarpay/app/ui/screens/profile/ProfileScreen.kt
 Provide complete code.
 ```
 
@@ -1217,7 +1226,7 @@ Database:
 
 Use Compose Material 3, State management, Proper validation.
 
-Save in: app/src/main/java/com/example/udhaarpay/ui/screens/cards/CreditCardScreen.kt
+Save in: app/src/main/java/com/udhaarpay/app/ui/screens/cards/CreditCardScreen.kt
 Provide complete code.
 ```
 
@@ -1326,7 +1335,7 @@ Database:
 
 Use Compose Material 3, Status badges, Proper state management.
 
-Save in: app/src/main/java/com/example/udhaarpay/ui/screens/insurance/InsuranceScreen.kt
+Save in: app/src/main/java/com/udhaarpay/app/ui/screens/insurance/InsuranceScreen.kt
 Provide complete code.
 ```
 
@@ -1398,7 +1407,7 @@ Account →
 
 Use Jetpack Compose Navigation, BottomAppBar, proper NavController setup.
 
-Save in: app/src/main/java/com/example/udhaarpay/ui/navigation/MainNavigation.kt
+Save in: app/src/main/java/com/udhaarpay/app/ui/navigation/MainNavigation.kt
 Provide complete code.
 ```
 
@@ -1452,10 +1461,10 @@ BankAccountRepository interface:
 - Add proper error handling
 
 Save MockDataProvider in: 
-  app/src/main/java/com/example/udhaarpay/data/mock/MockDataProvider.kt
+  app/src/main/java/com/udhaarpay/app/data/mock/MockDataProvider.kt
 
 Save Repository interfaces in:
-  app/src/main/java/com/example/udhaarpay/data/repository/
+  app/src/main/java/com/udhaarpay/app/data/repository/
 
 Provide complete Kotlin code.
 ```
